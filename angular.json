@@ -8,7 +8,7 @@
       "schematics": {},
       "root": "",
       "sourceRoot": "src",
-      "prefix": "app",
+      "prefix": "gt",
       "architect": {
         "build": {
           "builder": "@angular/build:application",
@@ -81,5 +81,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "502a1194-b05d-4265-a0df-a9d86309f5e0"
   }
 }

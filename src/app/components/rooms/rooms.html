@@ -1,0 +1,4 @@
+
+<p>{{selectedRooms | json}}</p>
+<gt-header></gt-header>
+<gt-room-list [roomList]="bookings" (selectRoom)="addSelectedRoom($event)"></gt-room-list>

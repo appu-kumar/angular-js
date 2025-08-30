@@ -1,0 +1,22 @@
+<div>
+   <h2>User List</h2>
+   <p>{{name}}</p>
+   <button style="padding:8px; cursor: pointer;" (click)="getUsers()">Get Users</button>
+   <p [ngStyle]="{color:(numberOfBooks ?? 0) ? 'green':'red'}">numberOfBooks: {{numberOfBooks}}</p>
+   <div *ngIf="visibility">
+    <ul *ngFor="let user of UserList" >
+     <li *ngFor="let suser of user?.users">
+        <div>
+          <h1>Name:: {{suser.name}}</h1>
+          <h1>Id:: {{suser.id}}</h1>
+          <h1>MobileNumber:: {{suser.mobileNumber}}</h1>
+          <h1>Manager:: {{suser.manager}}</h1>
+          <h1>Dept:: {{suser.dept}}</h1>
+          <h1>Salary:: {{suser.salary | number:'1.1-1'}}</h1>
+        </div>
+     </li>
+   </ul>
+   </div>
+   
+
+</div>

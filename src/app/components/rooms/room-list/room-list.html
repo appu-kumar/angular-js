@@ -1,0 +1,24 @@
+
+<table type="border">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>RoomType</th>
+            <th>BookedBy</th>
+            <th>EnteredTime</th>
+            <th>ExitTime</th>
+            <th>IsBooked</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let room of roomList">
+            <td >{{room?.id}}</td>
+            <td>{{room?.roomType}}</td>
+            <td>{{room?.bookedBy}}</td>
+            <td>{{room?.enteredTime | date}}</td>
+            <td>{{room?.exitTime | date}}</td>
+            <td>{{room?.isBooked}}</td>
+            <button (click)="onSelect(room)">SelectRoom</button>
+        </tr>
+    </tbody>
+</table>
