@@ -1,0 +1,15 @@
+<p>hey:: {{todosLen$ | async}}</p>
+
+<!-- <ul>
+  @if (todos$ | async; as todos) { -->
+    <!-- @for (todo of todos$ | async; track todo) {
+      <li>{{ todo.userId }} — {{ todo.title }}</li>
+    } -->
+  <!-- } @else {
+    <li>Loading todos...</li>
+  } -->
+<!-- </ul> -->
+
+<p>hi:{{post$ | async | json}}</p>
+
+<input type="text" placeholder="Enter id" (input)="getId($event)">

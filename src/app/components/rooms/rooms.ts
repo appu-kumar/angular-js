@@ -11,7 +11,7 @@ import { RoomsService } from '../../services/rooms-service/rooms-service';
   templateUrl: './rooms.html',
   styleUrl: './rooms.css',
 })
-export class Rooms implements OnInit, AfterViewInit{
+export class RoomsComponent implements OnInit, AfterViewInit{
   constructor(private roomsService: RoomsService ) {}
 
   bookings: RoomType[] = [];
@@ -24,6 +24,7 @@ export class Rooms implements OnInit, AfterViewInit{
     this.bookings = this.roomsService.getRoomsList();
   }
 
+  
   ngAfterViewInit(): void {
      console.log('xyz in after view ', this.xyz);
      this.xyz.title = 'raju Kumar'
