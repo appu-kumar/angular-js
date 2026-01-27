@@ -1,0 +1,12 @@
+
+<div style="width:200px; padding:12px; color:white; background-color:teal; margin:10px; border-radius:8px;">
+    <h2>Car Info</h2>
+    <p>Make: {{car?.make}}</p>
+    <p>Model: {{car?.model}}</p>
+    <p>Year: {{car?.year}}</p>
+    <p>Color: {{car?.color}}</p>
+    @if(viewMode === 'edit'){
+        <button style="border:2px solid grey; padding:4px; background-color: blue; color:white" (click)="handleAddToFavCars(car)">Add To Favourite Car</button>
+    }
+
+</div>

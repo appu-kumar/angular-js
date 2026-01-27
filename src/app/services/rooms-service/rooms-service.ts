@@ -1,12 +1,5 @@
 import { Component, Injectable } from '@angular/core';
 import { RoomType } from '../../interfaces/rooms';
-
-@Component({
-  selector: 'gt-rooms-service',
-  imports: [],
-  templateUrl: './rooms-service.html',
-  styleUrl: './rooms-service.css'
-})
 @Injectable({
   providedIn:'root'
 })

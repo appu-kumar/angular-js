@@ -14,14 +14,44 @@
 <gt-header *ngIf="isHeaderVisible" [appName]="appName">
 
 </gt-header> -->
-<p>{{totalTodos$ | async}}</p>
+<!-- <a [routerLink]="'/rooms'">Rooms</a>
+<a [routerLink]="'/'">Home</a>
+<router-outlet></router-outlet> -->
+<!-- <gt-todos></gt-todos>
+<app-hello-world-o1></app-hello-world-o1> -->
+<!-- <p>{{totalTodos$ | async}}</p>
 <ul>
      <li *ngFor="let todo of todos">
         <h1>Id: {{todo?.id}}</h1>
         <p>Description::{{todo?.body}}</p>
         <p>Title: {{todo?.title}}</p>
      </li>
-</ul>
+</ul> -->
+<div>
+    <h2>Car List</h2>
+<div style="display:flex">
+    @for(car of carList; track car.make){
+    <gt-car-info [car]="car" [viewMode]="'edit'" (addToFavCars)="handleAddToFavCars($event)"></gt-car-info> 
+    }
+    @empty {
+        <p>No cars available.</p>
+    }
+</div>
+</div>
+
+<div>
+     <h2>Favourite Cars</h2>
+    <div style="display:flex; flex-wrap:wrap; gap:10px;">
+        @for(fcar of favCars; track fcar.make){
+            <gt-car-info [car]="fcar" [viewMode]="'view'"></gt-car-info>
+        }
+        @empty{
+            <p>No favourite cars added.</p>
+        }
+
+    </div>
+</div>
+
 
 
 

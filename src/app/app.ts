@@ -1,7 +1,7 @@
-import { AfterViewInit, Component, OnInit, SkipSelf, ViewChild, ViewContainerRef } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { AfterViewInit, Component, OnInit, SkipSelf, ViewChild, ViewContainerRef} from '@angular/core';
+import { RouterOutlet, RouterState, RouterLink } from '@angular/router';
 import { UserProfile } from './components/user-profile/user-profile';
-import { Rooms } from './components/rooms/rooms';
+import { RoomsComponent } from './components/rooms/rooms';
 import { Container } from "./components/container/container";
 import { Header } from './components/header/header';
 import { CommonModule } from '@angular/common';
@@ -9,10 +9,14 @@ import { HttpClient } from '@angular/common/http';
 import { todosType } from './interfaces/todosType';
 import { Observable } from 'rxjs';
 import { TodosService } from './services/todos-service/todos-service';
-
+import { Todos } from "./components/todos/todos";
+import { HelloWorldO1Component } from "./components/hello-world-o1/hello-world-o1";
+import { CarInfo } from './components/car-info/car-info';
+export interface Car { make:string, model:string, year:number, color:string} 
 @Component({
   selector: 'gt-root',
-  imports: [UserProfile, Container,Header,Rooms,CommonModule],
+  standalone: true,
+  imports: [UserProfile, Container, Header, RoomsComponent, CommonModule, RouterOutlet, RouterLink, Todos, HelloWorldO1Component, CarInfo],
   templateUrl: './app.html',
   // template: '<p>My name is Appu Kumar</p>'
   styleUrl: './app.css'
@@ -20,6 +24,12 @@ import { TodosService } from './services/todos-service/todos-service';
 export class App implements AfterViewInit, OnInit {
 
   totalTodos$!: Observable<number>;
+  carList: Car[] = [ {make:'Toyota', model:'Camry', year:2020, color:'Red'},
+                        {make:'Honda', model:'Accord', year:2019, color:'Blue'},
+                        {make:'Ford', model:'Mustang', year:2021, color:'Black'},
+                        {make:'Chevrolet', model:'Malibu', year:2018, color:'White'},
+                        {make:'Nissan', model:'Altima', year:2022, color:'Gray'} ];
+  favCars: Car[] = []                      
 
   constructor(private http:HttpClient, @SkipSelf() private todosService: TodosService ){}
 
@@ -58,12 +68,16 @@ export class App implements AfterViewInit, OnInit {
 
        this.totalTodos$ = this.todosService.getTotalTodos();
 
-
+      console.log('location',window.location.origin) 
   }
 
 
 
   ngAfterViewInit(): void {
-   this.vcr.createComponent(Rooms)
+   this.vcr.createComponent(RoomsComponent)
+  }
+
+  handleAddToFavCars(car:Car){
+    this.favCars.push(car);
   }
 }
